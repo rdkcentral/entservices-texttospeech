@@ -30,8 +30,6 @@ set(TTS_LIBRARIES ${TTS_LIBRARIES} CACHE PATH "Path to TTSClient")
 set(TTS_INCLUDE_DIRS ${TTS_INCLUDE_DIRS} CACHE PATH "Path to TTS include")
 set(TTSC_INCLUDE_DIRS ${TTSC_INCLUDE_DIRS} CACHE PATH "Path to TTSClient include")
 
-
-
 include(FindPackageHandleStandardArgs)
 
 mark_as_advanced(
