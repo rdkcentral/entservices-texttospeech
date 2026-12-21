@@ -6,6 +6,7 @@ set(PLUGIN_TEXTTOSPEECH_STARTUPORDER "" CACHE STRING "Automatically start TextTo
 set(PLUGIN_TEXTTOSPEECH_MODE "Local" CACHE STRING "Controls if the plugin should run in its own process, in process or remote")
 
 find_package(${NAMESPACE}Plugins REQUIRED)
+find_package(${NAMESPACE}Helpers CONFIG REQUIRED)
 
 find_package(WPEFrameworkSecurityUtil)
 if(NOT WPEFRAMEWORK_SECURITYUTIL_FOUND)
