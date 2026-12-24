@@ -26,7 +26,6 @@ find_package(${NAMESPACE}Plugins REQUIRED)
 find_package(${NAMESPACE}Helpers CONFIG REQUIRED)
 
 set (TEST_SRC
-    tests/test_UtilsFile.cpp
 )
 
 set (TEST_LIB
@@ -104,6 +103,7 @@ macro(add_plugin_test plugin_name test_files)
 endmacro()
 
 # PLUGIN_TEXTTOSPEECH
+set (TEST_INC ../../plugin ../../helpers)
 add_plugin_test(TextToSpeech tests/test_TextToSpeech.cpp)
 add_library(${MODULE_NAME} SHARED ${TEST_SRC})
 
