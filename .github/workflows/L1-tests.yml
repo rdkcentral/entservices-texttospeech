@@ -10,7 +10,7 @@ on:
 
 env:
   BUILD_TYPE: Debug
-  REPO_NAME: "mediaanddrm"
+  REPO_NAME: "texttospeech"
   THUNDER_TOOLS_COMMIT_SHA: "d5dd83c7c19c49c7f25c558c126500bd2d64f7a4"
   THUNDER_COMMIT_SHA: "2c0fcc5529e7da734be558ca6efa05d934dcce31"
   INTERFACES_REF: "develop"
@@ -124,19 +124,19 @@ jobs:
           path: entservices-testframework
           ref: c9e8157fc5124f49f40f02e04e99a51fb0a4eae3
 
-      - name: Checkout entservices-mediaanddrm
+      - name: Checkout entservices-texttospeech
         if: ${{ inputs.caller_source == 'local' }}
         uses: actions/checkout@v3
         with:
-          path: entservices-mediaanddrm
+          path: entservices-texttospeech
 
-      - name: Checkout entservices-mediaanddrm-testframework
+      - name: Checkout entservices-texttospeech-testframework
         if: ${{ inputs.caller_source == 'testframework' }}
         uses: actions/checkout@v3
         with:
-          repository: rdkcentral/entservices-mediaanddrm
-          path: entservices-mediaanddrm
-          ref: develop
+          repository: rdkcentral/entservices-texttospeech
+          path: entservices-texttospeech
+          ref: RDKEMW-26173
 
       - name: Checkout googletest
         uses: actions/checkout@v3
@@ -343,7 +343,7 @@ jobs:
           -I $GITHUB_WORKSPACE/entservices-testframework/Tests/headers/ccec/drivers
           -I $GITHUB_WORKSPACE/entservices-testframework/Tests/headers/network
           -I $GITHUB_WORKSPACE/entservices-testframework/Tests
-          -I $GITHUB_WORKSPACE/entservices-mediaanddrm/helpers
+          -I $GITHUB_WORKSPACE/entservices-texttospeech/helpers
           -I $GITHUB_WORKSPACE/entservices-helpers/helpers
           -I $GITHUB_WORKSPACE/install/usr/include
           -I ./usr/include/libdrm
@@ -378,11 +378,11 @@ jobs:
           &&
           cmake --install build/mocks
 
-      - name: Build entservices-mediaanddrm
+      - name: Build entservices-texttospeech
         run: >
           cmake -G Ninja
-          -S "$GITHUB_WORKSPACE/entservices-mediaanddrm"
-          -B build/entservices-mediaanddrm
+          -S "$GITHUB_WORKSPACE/entservices-texttospeech"
+          -B build/entservices-texttospeech
           -DCMAKE_INSTALL_PREFIX="$GITHUB_WORKSPACE/install/usr"
           -DCMAKE_MODULE_PATH="$GITHUB_WORKSPACE/install/tools/cmake"
           -DCMAKE_CXX_FLAGS="
@@ -441,11 +441,10 @@ jobs:
           -DUSE_THUNDER_R4=ON
           -DHIDE_NON_EXTERNAL_SYMBOLS=OFF
           -DPLUGIN_TEXTTOSPEECH=ON
-          -DPLUGIN_SYSTEMAUDIOPLAYER=ON
           &&
-          cmake --build build/entservices-mediaanddrm -j8
+          cmake --build build/entservices-texttospeech -j8
           &&
-          cmake --install build/entservices-mediaanddrm
+          cmake --install build/entservices-texttospeech
 
       - name: Build entservices-testframework
         run: >
@@ -468,7 +467,7 @@ jobs:
           -I $GITHUB_WORKSPACE/entservices-testframework/Tests/headers/rdk/iarmmgrs-hal
           -I $GITHUB_WORKSPACE/entservices-testframework/Tests/headers/ccec/drivers
           -I $GITHUB_WORKSPACE/entservices-testframework/Tests/headers/network
-          -I $GITHUB_WORKSPACE/entservices-mediaanddrm/helpers
+          -I $GITHUB_WORKSPACE/entservices-texttospeech/helpers
           -I $GITHUB_WORKSPACE/entservices-testframework/Tests
           -I $GITHUB_WORKSPACE/Thunder/Source
           -I $GITHUB_WORKSPACE/Thunder/Source/core
@@ -511,7 +510,6 @@ jobs:
           -DCMAKE_DISABLE_FIND_PACKAGE_RBus=ON
           -DCMAKE_BUILD_TYPE=Debug
           -DPLUGIN_TEXTTOSPEECH=ON
-          -DPLUGIN_SYSTEMAUDIOPLAYER=ON
           -DRDK_SERVICES_L1_TEST=ON
           -DUSE_THUNDER_R4=ON
           -DHIDE_NON_EXTERNAL_SYMBOLS=OFF
@@ -646,12 +644,12 @@ jobs:
           &&
           lcov -c
           -o coverage.info
-          -d build/entservices-mediaanddrm
+          -d build/entservices-texttospeech
           &&
           lcov
           -r coverage.info
           '/usr/include/*'
-          '*/build/entservices-mediaanddrm/_deps/*'
+          '*/build/entservices-texttospeech/_deps/*'
           '*/install/usr/include/*'
           '*/Tests/headers/*'
           '*/Tests/mocks/*'
@@ -662,14 +660,14 @@ jobs:
           &&
           genhtml
           -o coverage
-          -t "entservices-mediaanddrm coverage"
+          -t "entservices-texttospeech coverage"
           filtered_coverage.info
 
       - name: Upload artifacts
         if: ${{ !env.ACT }}
         uses: actions/upload-artifact@v4
         with:
-          name: artifacts-L1-mediaanddrm
+          name: artifacts-L1-texttospeech
           path: |
             coverage/
             valgrind_log
